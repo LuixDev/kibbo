@@ -1,36 +1,162 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kibbo — Gestión de Productos
 
-## Getting Started
+> Aplicación web construida con **Next.js 16 · React 19 · TypeScript · TailwindCSS v4** para crear, listar, ordenar, filtrar y eliminar productos, con persistencia en `localStorage`.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🚀 Demo en vivo
+
+> _Añade aquí el link de Vercel/Netlify una vez desplegado._  
+> Ejemplo: `https://kibbo.vercel.app`
+
+---
+
+## ✨ Características
+
+| Feature | Implementado |
+|---|:---:|
+| Crear producto (código, nombre, descripción, cantidad, fecha auto) | ✅ |
+| Lista de productos | ✅ |
+| Eliminar producto | ✅ |
+| Ordenar por código / nombre / cantidad / fecha | ✅ |
+| Filtrar por nombre en tiempo real | ✅ |
+| Persistencia con `localStorage` | ✅ |
+| Estado global con Context API | ✅ |
+| TypeScript end-to-end | ✅ |
+| Diseño responsivo (móvil / desktop) | ✅ |
+| Accesibilidad básica (aria-label, focus-visible, skip-link) | ✅ |
+| Tests unitarios con Jest + Testing Library | ✅ |
+| TailwindCSS v4 | ✅ |
+
+---
+
+## 📁 Estructura del proyecto
+
+```
+kibbo/
+├── __tests__/                  # Todos los tests unitarios en un solo lugar
+│   ├── ProductoForm.test.tsx   # Tests del formulario
+│   ├── ProductoList.test.tsx   # Tests de la lista
+│   ├── useLocalStorage.test.ts # Tests del hook
+│   └── format.test.ts          # Tests de utilidades de formato
+│
+├── app/
+│   └── globals.css             # Estilos globales, tokens de diseño, animaciones
+│
+├── components/
+│   ├── ProductoForm.tsx        # Formulario reutilizable para crear productos
+│   └── ProductoList.tsx        # Lista con búsqueda, ordenación y eliminación
+│
+├── context/
+│   └── ProductoContext.tsx     # Estado global: CRUD, filtrado, ordenación, persistencia
+│
+├── hooks/
+│   └── useLocalStorage.ts      # Hook genérico reutilizable para localStorage
+│
+├── pages/
+│   ├── _app.tsx                # Entry point de Next.js Pages Router
+│   └── index.tsx               # Página principal
+│
+├── types/
+│   └── producto.ts             # Tipos TypeScript: Producto, ProductoInput, ProductoSortKey
+│
+└── utils/
+    └── format.ts               # Helpers de formato de fecha (absoluta y relativa)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Instalación y ejecución local
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Prerrequisitos
 
-## Learn More
+- **Node.js** ≥ 18
+- **npm** ≥ 9
 
-To learn more about Next.js, take a look at the following resources:
+### Pasos
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+# 1. Clonar el repositorio
+git clone https://github.com/tu-usuario/kibbo.git
+cd kibbo
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# 2. Instalar dependencias
+npm install
 
-## Deploy on Vercel
+# 3. Levantar el servidor de desarrollo
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Otros comandos
+
+```bash
+npm run build    # Build de producción
+npm start        # Iniciar servidor de producción (requiere build previo)
+npm test         # Ejecutar todos los tests unitarios
+npm run lint     # Análisis estático del código
+```
+
+---
+
+## 🧪 Tests
+
+Todos los tests viven en la carpeta `__tests__/` y se ejecutan con:
+
+```bash
+npm test
+```
+
+| Archivo | Qué cubre |
+|---|---|
+| `ProductoForm.test.tsx` | Renderizado de campos, validación, reset tras submit |
+| `ProductoList.test.tsx` | Renderizado de título, estado vacío, búsqueda, ordenación |
+| `useLocalStorage.test.ts` | Valor inicial, actualización, tipos numéricos y arreglos |
+| `format.test.ts` | `formatDate` y `formatDateRelative` con distintos rangos de tiempo |
+
+---
+
+## 🧠 Decisiones técnicas
+
+### ¿Por qué Next.js (Pages Router)?
+Next.js ofrece una estructura de proyecto clara y escalable con soporte de TypeScript de fábrica. Usé el **Pages Router** (en lugar del App Router) porque es más compatible con el ecosistema de testing con `jest-environment-jsdom` y no requiere configuración adicional de Server Components.
+
+### ¿Por qué Context API y no Zustand/Redux?
+El scope de la aplicación es acotado: un solo recurso (`Producto`) con operaciones básicas. La **Context API** es suficiente sin añadir dependencias externas. Si la app creciera (múltiples entidades, acciones asíncronas), migrar a Zustand sería sencillo ya que el contexto está aislado en su propia carpeta.
+
+### ¿Por qué `localStorage` y no IndexedDB?
+`localStorage` es sincrónico, fácil de serializar con `JSON.stringify` y suficiente para listas de productos de uso cotidiano. IndexedDB tendría sentido si se manejaran miles de registros o blobs binarios.
+
+### ¿Por qué TailwindCSS v4?
+TailwindCSS v4 usa CSS nativo (`@import "tailwindcss"`) sin fichero de configuración, lo que reduce el boilerplate. La nueva versión es más rápida y permite extender el sistema de diseño directamente desde CSS con custom properties.
+
+### Hook `useLocalStorage`
+Extraer la lógica de `localStorage` a un hook genérico reutilizable (`hooks/useLocalStorage.ts`) sigue el principio de **Single Responsibility** y permite usarlo en cualquier otro componente sin duplicar código.
+
+### Accesibilidad
+- `aria-label` en todos los controles interactivos.
+- `htmlFor` + `id` correctamente vinculados en el formulario.
+- `:focus-visible` con outline de color brand.
+- Skip-link para navegación por teclado.
+- `@media (prefers-reduced-motion)` para respetar preferencias del sistema.
+
+---
+
+## 📦 Despliegue en Vercel
+
+```bash
+# Instalar Vercel CLI (opcional)
+npm i -g vercel
+
+# Desplegar
+vercel
+```
+
+O conecta el repositorio directamente desde [vercel.com](https://vercel.com) apuntando a este repo. No se necesita ninguna variable de entorno.
+
+---
+
+## 📄 Licencia
+
+MIT
