@@ -83,9 +83,6 @@ export default function ProductoProvider({ children }: { children: ReactNode }) 
       if (criterioOrden === "nombre") {
         valorA = a.nombre.toLowerCase();
         valorB = b.nombre.toLowerCase();
-      } else if (criterioOrden === "descripcion") {
-        valorA = a.descripcion.toLowerCase();
-        valorB = b.descripcion.toLowerCase();
       } else if (criterioOrden === "creacion") {
         valorA = a.creacion.getTime();
         valorB = b.creacion.getTime();
